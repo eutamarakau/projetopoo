@@ -4,6 +4,9 @@
  */
 package views;
 
+
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import model.bean.Cliente;
 import model.dao.ClienteDAO;
 
@@ -12,12 +15,16 @@ import model.dao.ClienteDAO;
  * @author Aluno
  */
 public class TelaCliente extends javax.swing.JInternalFrame {
-
+    private Cliente meuCliente;
     /**
      * Creates new form TelaCliente
      */
     public TelaCliente() {
         initComponents();
+        preencherTabela();
+        limpar();
+        
+       
     }
     
     //metodo para limpar a tela
@@ -26,6 +33,28 @@ public class TelaCliente extends javax.swing.JInternalFrame {
         txtCpf.setText("");
         txtTelefone.setText("");
         txtEmail.setText("");
+        
+        tblCadastrados.clearSelection();
+        
+        btnSalvar.setEnabled(true);
+        btnEditar.setEnabled(false);
+        btnExcluir.setEnabled(false);
+    }
+    
+    public void preencherTabela(){
+        DefaultTableModel dtm = (DefaultTableModel) tblCadastrados.getModel();
+        dtm.setRowCount(0);
+        ClienteDAO dao = new ClienteDAO();
+        
+        for(Cliente c : dao.read()) {
+            dtm.addRow(new Object[]{
+              c.getId_cliente(),
+                c.getNome(),
+                c.getTelefone(),
+                c.getCpf(),
+                c.getEmail()
+            });
+        }
     }
 
     /**
@@ -69,8 +98,18 @@ public class TelaCliente extends javax.swing.JInternalFrame {
         jLabel4.setText("Email");
 
         btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExcluirActionPerformed(evt);
+            }
+        });
 
         btnEditar.setText("Editar");
+        btnEditar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditarActionPerformed(evt);
+            }
+        });
 
         btnSalvar.setText("Salvar");
         btnSalvar.addActionListener(new java.awt.event.ActionListener() {
@@ -153,6 +192,11 @@ public class TelaCliente extends javax.swing.JInternalFrame {
                 "Id_Cliente", "Nome", "Telefone", "CPF", "Email"
             }
         ));
+        tblCadastrados.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblCadastradosMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblCadastrados);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -184,6 +228,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
     private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
         // TODO add your handling code here:
         limpar();
+        preencherTabela();
     }//GEN-LAST:event_btnLimparActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
@@ -202,7 +247,61 @@ public class TelaCliente extends javax.swing.JInternalFrame {
     dao.create(meuCliente);
       
     limpar();
+    preencherTabela();
     }//GEN-LAST:event_btnSalvarActionPerformed
+
+    private void tblCadastradosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblCadastradosMouseClicked
+      
+        int linha = tblCadastrados.getSelectedRow();
+        
+        if(linha != -1){
+            String id = tblCadastrados.getValueAt(linha, 0).toString();
+            
+            ClienteDAO dao = new ClienteDAO();
+            meuCliente = dao.read(Integer.parseInt(id));
+            
+            //preencher os cMPOS
+            txtNome.setText(meuCliente.getNome());
+            txtTelefone.setText(meuCliente.getTelefone());
+            txtCpf.setText(meuCliente.getCpf());
+            txtEmail.setText(meuCliente.getEmail());
+            
+            btnSalvar.setEnabled(false);
+            btnEditar.setEnabled(true);
+            btnExcluir.setEnabled(true);
+            
+            
+        }
+    }//GEN-LAST:event_tblCadastradosMouseClicked
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+    meuCliente.setNome(txtNome.getText());
+    meuCliente.setTelefone(txtTelefone.getText());
+    meuCliente.setCpf(txtCpf.getText());
+    meuCliente.setEmail(txtEmail.getText());
+    
+    ClienteDAO dao = new ClienteDAO();
+    
+    dao.update(meuCliente);
+    
+    limpar();
+    preencherTabela();
+
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        int opcao = JOptionPane.showConfirmDialog(null, "tem certeza que vai excluir?");
+        
+        if (opcao == JOptionPane.YES_OPTION){
+            ClienteDAO dao = new ClienteDAO();
+            dao.destroy(meuCliente);
+            
+            limpar();
+            preencherTabela();
+        }
+        
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
