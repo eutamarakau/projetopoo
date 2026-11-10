@@ -71,6 +71,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
         menuGerenciar.add(menuClienteGerenciar);
 
         menuGerenciarProprietario.setText("Proprietario");
+        menuGerenciarProprietario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuGerenciarProprietarioActionPerformed(evt);
+            }
+        });
         menuGerenciar.add(menuGerenciarProprietario);
 
         jMenuBar1.add(menuGerenciar);
@@ -102,6 +107,14 @@ public class TelaPrincipal extends javax.swing.JFrame {
       painelPrincipal.add(tela);
   
     }//GEN-LAST:event_menuClienteGerenciarActionPerformed
+
+    private void menuGerenciarProprietarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciarProprietarioActionPerformed
+        // TODO add your handling code here:
+        // TODO add your handling code here:
+      TelaProprietario tela = new TelaProprietario();
+      tela.setVisible(true);
+      painelPrincipal.add(tela);
+    }//GEN-LAST:event_menuGerenciarProprietarioActionPerformed
 
     /**
      * @param args the command line arguments

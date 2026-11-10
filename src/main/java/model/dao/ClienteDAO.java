@@ -4,7 +4,6 @@
  */
 package model.dao;
 
-
 import java.sql.ResultSet;
 import conexao.Conexao;
 import java.sql.Connection;
