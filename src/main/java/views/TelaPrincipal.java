@@ -33,6 +33,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         menuGerenciar = new javax.swing.JMenu();
         menuClienteGerenciar = new javax.swing.JMenuItem();
         menuGerenciarProprietario = new javax.swing.JMenuItem();
+        menuImovelGerenciar = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Imobiliaria Canto Verde");
@@ -78,6 +79,14 @@ public class TelaPrincipal extends javax.swing.JFrame {
         });
         menuGerenciar.add(menuGerenciarProprietario);
 
+        menuImovelGerenciar.setText("Imoveis");
+        menuImovelGerenciar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuImovelGerenciarActionPerformed(evt);
+            }
+        });
+        menuGerenciar.add(menuImovelGerenciar);
+
         jMenuBar1.add(menuGerenciar);
 
         setJMenuBar(jMenuBar1);
@@ -115,6 +124,13 @@ public class TelaPrincipal extends javax.swing.JFrame {
       tela.setVisible(true);
       painelPrincipal.add(tela);
     }//GEN-LAST:event_menuGerenciarProprietarioActionPerformed
+
+    private void menuImovelGerenciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuImovelGerenciarActionPerformed
+        // TODO add your handling code here:
+      TelaImovel tela = new TelaImovel();
+      tela.setVisible(true);
+      painelPrincipal.add(tela);
+    }//GEN-LAST:event_menuImovelGerenciarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -158,6 +174,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem menuClienteGerenciar;
     private javax.swing.JMenu menuGerenciar;
     private javax.swing.JMenuItem menuGerenciarProprietario;
+    private javax.swing.JMenuItem menuImovelGerenciar;
     private javax.swing.JDesktopPane painelPrincipal;
     // End of variables declaration//GEN-END:variables
 }

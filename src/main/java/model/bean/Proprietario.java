@@ -37,6 +37,9 @@ public class Proprietario {
         this.telefone = telefone;
     }
     
-    
+    @Override
+    public String toString(){
+        return nome;
+    }
     
 }
