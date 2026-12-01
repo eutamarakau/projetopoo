@@ -4,6 +4,8 @@
  */
 package model.bean;
 
+import java.util.Objects;
+
 /**
  *
  * @author Aluno
@@ -56,6 +58,26 @@ public class Cliente {
         this.email = email;
     }
     
-   
+    @Override
+    public String toString(){
+        return nome;
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Cliente cliente = (Cliente) obj;
+        return this.id_cliente == cliente.id_cliente; // visto que id é um identificador único para o Genero
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id_cliente); // Utiliza o mesmo campo de comparação
+    }
     
 }

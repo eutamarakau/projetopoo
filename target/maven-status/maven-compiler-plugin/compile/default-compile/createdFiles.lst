@@ -15,11 +15,13 @@ conexao\Conexao.class
 views\TelaProprietario$1.class
 views\TelaCliente$4.class
 views\TelaCliente$1.class
+model\bean\Aluguel.class
 views\TelaImovel$2.class
 views\TelaPrincipal$5.class
 views\TelaCliente.class
 views\TelaPrincipal$1.class
 views\TelaImovel$7.class
+model\dao\AluguelDAO.class
 views\TelaProprietario$3.class
 views\TelaImovel$4.class
 views\TelaPrincipal$3.class
@@ -29,6 +31,7 @@ views\TelaImovel$3.class
 views\TelaPrincipal$4.class
 model\dao\ProprietarioDAO.class
 views\TelaImovel$6.class
+views\TelaPrincipal$6.class
 views\TelaProprietario$5.class
 views\TelaCliente$5.class
 views\TelaImovel.class

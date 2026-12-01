@@ -96,6 +96,11 @@ public class ImovelDAO {
                 i.setTipo_imovel(rs.getString("tipo_imovel"));
                 i.setEndereco(rs.getString("Endereco"));
                 
+                //definir o atributo da fk
+              ProprietarioDAO daoProprietario = new ProprietarioDAO();
+              Proprietario p = daoProprietario.read(rs.getInt("id_proprietario"));
+              i.setProprietario(p);
+                
                 return i;
 
             }
@@ -114,12 +119,13 @@ public class ImovelDAO {
         
         try{
             String query = "UPDATE imovel" 
-                    + " SET tipo_imovel = ?, endereco = ?"
+                    + " SET tipo_imovel = ?, endereco = ?, id_proprietario = ?"
                     + " WHERE id_imovel = ? ";
             stmt = con.prepareStatement(query);
             stmt.setString(1, i.getTipo_imovel());
             stmt.setString(2, i.getEndereco());
-            stmt.setInt(3, i.getId_imovel());
+            stmt.setInt(3, i.getProprietario().getId_proprietario());
+            stmt.setInt(4, i.getId_imovel());
             
             stmt.executeUpdate();
             
@@ -139,16 +145,16 @@ public class ImovelDAO {
         PreparedStatement stmt = null;
         
         try{
-            String query = "DELETE FROM imovel WHERE id_proprietario = ?";
+            String query = "DELETE FROM imovel WHERE id_imovel = ?";
             stmt = con.prepareStatement(query);
             stmt.setInt(1, i.getId_imovel());
             
             stmt.executeUpdate();
             
-            JOptionPane.showMessageDialog(null, "Proprietario Excluido Com Sucesso! ");     
+            JOptionPane.showMessageDialog(null, "imovel Excluido Com Sucesso! ");     
         }
         catch(SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao excluir Proprietario. Erro: " 
+            JOptionPane.showMessageDialog(null, "Falha ao excluir imovel. Erro: " 
                                                 + ex.getMessage());
         }
         finally{

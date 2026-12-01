@@ -281,7 +281,7 @@ public class TelaImovel extends javax.swing.JInternalFrame {
             //preencher os cMPOS
             txttipo_imovel.setText(meuImovel.getTipo_imovel());
             txtEndereco.setText(meuImovel.getEndereco());   
-            
+            cmbProprietario.setSelectedItem(meuImovel.getProprietario());
             btnSalvar.setEnabled(false);
             btnEditar.setEnabled(true);
             btnExcluir.setEnabled(true);
@@ -293,12 +293,15 @@ public class TelaImovel extends javax.swing.JInternalFrame {
     meuImovel.setTipo_imovel(txttipo_imovel.getText());
     meuImovel.setEndereco(txtEndereco.getText());
  
+    meuImovel.setProprietario((Proprietario) cmbProprietario.getSelectedItem());
     ImovelDAO dao = new ImovelDAO();
     
     dao.update(meuImovel);
     
     limpar();
     preencherTabela();
+    
+    
 
     }//GEN-LAST:event_btnEditarActionPerformed
 

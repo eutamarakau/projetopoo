@@ -1,7 +1,9 @@
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\conexao\Conexao.java
+C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\bean\Aluguel.java
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\bean\Cliente.java
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\bean\Imovel.java
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\bean\Proprietario.java
+C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\dao\AluguelDAO.java
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\dao\ClienteDAO.java
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\dao\ImovelDAO.java
 C:\Users\Aluno\Documents\NetBeansProjects\imobiliaria\src\main\java\model\dao\ProprietarioDAO.java
