@@ -4,6 +4,8 @@
  */
 package model.bean;
 
+import java.util.Objects;
+
 /**
  *
  * @author Aluno
@@ -38,6 +40,26 @@ public class Aluguel {
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
+
+     @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Aluguel aluguel = (Aluguel) obj;
+        return this.id_alugel == aluguel.id_alugel; // visto que id é um identificador único para o Genero
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id_alugel); // Utiliza o mesmo campo de comparação
+    }
     
-    
+    @Override
+    public String toString() {
+        return id_alugel + " - " + cliente.getNome();
+    }
 }

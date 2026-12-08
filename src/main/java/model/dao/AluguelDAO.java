@@ -25,7 +25,7 @@ public class AluguelDAO {
         PreparedStatement stmt = null;
         
         try{
-            String query = "INSERT INTO aluguel(valor, cliente_id_cliente) VALUES(?,?,?)";
+            String query = "INSERT INTO aluguel(valor, id_Cliente) VALUES(?,?)";
             stmt = con.prepareStatement(query);
             stmt.setDouble(1, a.getValor());
             stmt.setInt(2, a.getCliente().getId_cliente());
@@ -41,6 +41,8 @@ public class AluguelDAO {
             Conexao.fecharConexao(con, stmt);
         }
     }
+    
+    
    public ArrayList<Aluguel> read() {
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
@@ -121,8 +123,8 @@ public class AluguelDAO {
                     + " WHERE id_aluguel = ? ";
             stmt = con.prepareStatement(query);
             stmt.setDouble(1, a.getValor());
-            stmt.setInt(3, a.getCliente().getId_cliente());
-            stmt.setInt(4, a.getId_alugel());
+            stmt.setInt(2, a.getCliente().getId_cliente());
+            stmt.setInt(3, a.getId_alugel());
             
             stmt.executeUpdate();
             

@@ -20,7 +20,7 @@ public class Conexao {
     //private static final String URL = "jdbc:SGBD://SERVIDOR:PORTA/NOME_DA_BASE";
     private static final String URL = "jdbc:mysql://localhost:3306/imobiliaria";
     private static final String USUARIO = "root";
-    private static final String SENHA = "root";
+    private static final String SENHA = "";
     
     public static Connection getConexao() {
         try {
